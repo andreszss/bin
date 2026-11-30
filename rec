@@ -1,0 +1,3 @@
+#!/bin/sh
+
+gpu-screen-recorder -w screen -f 180 -a default_output -o /home/diego/videos/grabaciones/record-"$(date +%Y-%m-%d-%H-%M-%S)".mp4
