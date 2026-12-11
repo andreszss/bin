@@ -4,13 +4,17 @@ SCR="/home/diego/imagenes/capturas/screenshot-$(date +%Y%m%d-%H%M%S).png"
 SCU="/home/diego/imagenes/capturas/current.png"
 
 full() {
-	grim -t png - | tee $SCR | wl-copy -t image/png
-	cp $SCR $SCU
+	if grim -t png - | tee "$SCR" | wl-copy -t image/png; then
+		cp "$SCR" "$SCU"
+		notify-send -u low -i "$SCR" "Captura guardada" "Pantalla completa copiada al portapapeles"
+	fi
 }
 
 geometry() {
-	grim -g "$(slurp)" -t png - | tee $SCR | wl-copy -t image/png
-	cp $SCR $SCU
+	if grim -g "$(slurp)" -t png - | tee $SCR | wl-copy -t image/png; then
+        cp $SCR $SCU
+        notify-send -u low -i "$SCR" "Captura guardada" "Área copiada al portapapeles"
+    fi
 }
 
 main() {

@@ -1,3 +1,22 @@
 #!/bin/sh
 
-gpu-screen-recorder -w screen -f 180 -a default_output -o /home/diego/videos/grabaciones/record-"$(date +%Y-%m-%d-%H-%M-%S)".mp4
+OUTPUT_DIR="/home/diego/videos/grabaciones"
+mkdir -p "$OUTPUT_DIR"
+FILE="$OUTPUT_DIR/record-$(date +%Y-%m-%d-%H-%M-%S).mp4"
+
+if pgrep -x "gpu-screen-reco" > /dev/null; then
+    pkill -SIGINT -x "gpu-screen-reco"
+    notify-send -u low "Grabación detenida" "Video guardado en $OUTPUT_DIR"
+    exit 0
+fi
+
+if [ "$1" = "area" ]; then
+    GEOM=$(slurp -f "%wx%h+%x+%y")
+    [ -z "$GEOM" ] && exit 1 
+    notify-send -u low "Grabando area" "Ejecuta 'rec' de nuevo para detener"
+    gpu-screen-recorder -w region -region "$GEOM" -f 180 -a default_output -o "$FILE" >/dev/null 2>&1 &
+else
+    notify-send -u low "Grabando pantalla" "Ejecuta 'rec' de nuevo para detener"
+    gpu-screen-recorder -w screen -f 180 -a default_output -o "$FILE" >/dev/null 2>&1 &
+fi
+
