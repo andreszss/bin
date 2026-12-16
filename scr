@@ -11,9 +11,10 @@ full() {
 }
 
 geometry() {
-	if grim -g "$(slurp)" -t png - | tee $SCR | wl-copy -t image/png; then
-        cp $SCR $SCU
-        notify-send -u low -i "$SCR" "Captura guardada" "Área copiada al portapapeles"
+	area=$(slurp) || return 0
+	if grim -g "$area" -t png - | tee "$SCR" | wl-copy -t image/png; then
+		cp "$SCR" "$SCU"
+		notify-send -u low -i "$SCR" "Captura guardada" "Área copiada al portapapeles"
     fi
 }
 
