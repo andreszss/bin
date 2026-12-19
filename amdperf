@@ -13,7 +13,7 @@ err() {
 
 main() {
 	if [ -z "$1" ]; then
-	    log " use: perf [max | perf | balanced | save | status]"
+	    log " use: perf [max | normal | save | status]"
 	    log "  max      -> performance"
 	    log "  normal   -> balance performance"
 	    log "  save     -> power"
